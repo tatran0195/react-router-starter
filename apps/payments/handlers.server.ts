@@ -34,6 +34,9 @@ export async function onPaymentSuccess(
     if (!productConfig) {
       throw new Error("Product not found")
     }
+    if (!event.data.customer.email) {
+      throw new Error("Customer email not found")
+    }
     const user = await getOrCreateUserByEmail(db, event.data.customer.email)
     const userRoleToGrant = productConfig.userRoleToGrant
     if (await hasUserRole(db, user.id, userRoleToGrant)) {
@@ -53,6 +56,9 @@ export async function onPaymentSuccess(
         return new Response(error.message, { status: 200 })
       }
       if (error.message === "Product not found") {
+        if (!event.data.customer.email) {
+          throw new Error("Customer email not found")
+        }
         await sendAccessFailureEmail({
           to: event.data.customer.email,
           env,
@@ -81,6 +87,9 @@ export async function onPaymentRevoked(
     )
     if (!productConfig) {
       throw new Error("Product not found")
+    }
+    if (!event.data.customer.email) {
+      throw new Error("Customer email not found")
     }
     const user = await getUserByEmail(db, event.data.customer.email)
     if (!user) {
