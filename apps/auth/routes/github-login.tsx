@@ -1,8 +1,10 @@
 import { redirect } from "react-router"
+import { envContext } from "@/core/context"
 import type { Route } from "./+types/github-login"
 
-export async function loader({ request }: Route.LoaderArgs) {
-  const clientId = process.env.GITHUB_CLIENT_ID
+export async function loader({ request, context }: Route.LoaderArgs) {
+  const env = context.get(envContext)
+  const clientId = env.GITHUB_CLIENT_ID
 
   if (!clientId) {
     throw new Error("GITHUB_CLIENT_ID is not set")

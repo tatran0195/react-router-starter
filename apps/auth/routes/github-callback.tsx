@@ -1,5 +1,6 @@
 import { redirect } from "react-router"
 import { authContext } from "@/auth/context"
+import { envContext } from "@/core/context"
 import { dbContext } from "@/db/context"
 import { getOrCreateUserByEmail } from "@/user"
 import type { Route } from "./+types/github-callback"
@@ -20,9 +21,10 @@ interface GitHubEmailResponse {
 export async function loader({ request, context }: Route.LoaderArgs) {
   const db = context.get(dbContext)
   const { session, commitSession } = context.get(authContext)
+  const env = context.get(envContext)
   
-  const clientId = process.env.GITHUB_CLIENT_ID
-  const clientSecret = process.env.GITHUB_CLIENT_SECRET
+  const clientId = env.GITHUB_CLIENT_ID
+  const clientSecret = env.GITHUB_CLIENT_SECRET
 
   if (!clientId || !clientSecret) {
     throw new Error("GitHub credentials are not set")
