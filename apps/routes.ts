@@ -16,6 +16,8 @@ export default [
   route("user", "./user/routes/user.tsx"),
   route("login", "./auth/routes/login.tsx"),
   route("logout", "./auth/routes/logout.tsx"),
+  route("auth/github/login", "./auth/routes/github-login.tsx"),
+  route("auth/github/callback", "./auth/routes/github-callback.tsx"),
 
   ...prefix("payments", [
     route("success", "./payments/routes/success.tsx"),

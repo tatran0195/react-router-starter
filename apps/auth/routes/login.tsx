@@ -3,7 +3,6 @@ import {
   Form,
   Link as RouterLink,
   redirect,
-  useNavigation,
 } from "react-router"
 import { z } from "zod"
 import {
@@ -12,11 +11,9 @@ import {
   getRedirectUrl,
   isOTPExpired,
   signOtp,
-  verifyHuman,
   verifyOtp,
 } from "@/auth"
 import { SignIn } from "@/auth/components/sign-in"
-import { VerifyHuman } from "@/auth/components/verify-human"
 import { envContext } from "@/core/context"
 import { dbContext } from "@/db/context"
 import { sendAuthOtpEmail } from "@/email/templates.server"
@@ -26,7 +23,6 @@ import { authContext } from "../context"
 import type { Route } from "./+types/login"
 
 export async function loader({ request, context }: Route.LoaderArgs) {
-  const env = context.get(envContext)
   const db = context.get(dbContext)
   const { session } = context.get(authContext)
   const userId = await getUserId(session)
@@ -37,7 +33,6 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   }
 
   return {
-    cloudflareTurnstilePublicKey: env.CLOUDFLARE_TURNSTILE_PUBLIC_KEY,
     redirectTo: getRedirectUrl(url.searchParams.get("redirectTo") || "/"),
   }
 }
@@ -80,25 +75,7 @@ export async function action({ request, context }: Route.ActionArgs) {
     )
   }
 
-  // Step 2: Verify that the user is human (optional)
-  const cloudflareTurnstileToken = form.get("cf-turnstile-response")?.toString()
-  const ip = request.headers.get("CF-Connecting-IP")
-  const cloudflareTurnstileSecretKey = env.CLOUDFLARE_TURNSTILE_SECRET_KEY
-
-  if (cloudflareTurnstileSecretKey) {
-    const isHuman = await verifyHuman({
-      secret: cloudflareTurnstileSecretKey,
-      token: cloudflareTurnstileToken,
-      ip,
-    })
-
-    if (!isHuman) {
-      return Response.json(
-        { error: "Human verification failed" } satisfies ActionData,
-        { status: 403 },
-      )
-    }
-  }
+  // Step 2: GitHub Auth is handled in its own route
 
   // Step 3: If no OTP is provided, generate a new one and send it to the user's email
   if (!otp) {
@@ -174,12 +151,10 @@ export async function action({ request, context }: Route.ActionArgs) {
 }
 
 export default function Login({
-  loaderData: { cloudflareTurnstilePublicKey, redirectTo },
+  loaderData: { redirectTo },
   actionData,
 }: Route.ComponentProps) {
   const { email, error, success, signature, expiresAt } = actionData || {}
-  const navigation = useNavigation()
-  const turnstileSubjectKey = navigation.state === "idle" ? "idle" : "pending"
 
   return (
     <Form method="post" className="container mx-auto mt-4 space-y-4">
@@ -192,12 +167,12 @@ export default function Login({
           signature={signature}
           expiresAt={expiresAt}
         />
-        {cloudflareTurnstilePublicKey && (
-          <VerifyHuman
-            siteKey={cloudflareTurnstilePublicKey}
-            subjectKey={turnstileSubjectKey}
-          />
-        )}
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-sm text-muted-foreground">or</span>
+          <Link asChild className="w-full sm:w-80 justify-center">
+            <RouterLink to="/auth/github/login">Login with GitHub</RouterLink>
+          </Link>
+        </div>
         <p>
           <Link size="sm" asChild className="text-muted-foreground">
             <RouterLink to="/">Go back</RouterLink>

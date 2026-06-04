@@ -4,7 +4,6 @@ import { reactRouter } from "@react-router/dev/vite"
 import tailwindcss from "@tailwindcss/vite"
 import { visualizer } from "rollup-plugin-visualizer"
 import { defineConfig } from "vite"
-import tsconfigPaths from "vite-tsconfig-paths"
 
 const isStorybook = process.argv[1]?.includes("storybook")
 
@@ -17,27 +16,13 @@ export default defineConfig({
   },
   build: {
     sourcemap: true,
-    rollupOptions: {
-      onwarn(warning, warn) {
-        // Third-party packages ship incomplete sourcemaps - nothing we can fix
-        // https://github.com/vitejs/vite/issues/15012
-        if (
-          warning.message.includes(
-            "Error when using sourcemap for reporting an error",
-          )
-        ) {
-          return
-        }
-        warn(warning)
-      },
-    },
+  },
+  resolve: {
+    tsconfigPaths: true,
   },
   plugins: [
-    tsconfigPaths(),
     tailwindcss(),
-    ...(!process.env.VITEST && !isStorybook
-      ? [reactRouter()]
-      : []),
+    ...(!process.env.VITEST && !isStorybook ? [reactRouter()] : []),
     ...(!process.env.CI
       ? [
           visualizer({
