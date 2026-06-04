@@ -4,7 +4,7 @@ import { drizzle } from "drizzle-orm/bun-sqlite";
 
 import * as schema from "./schema";
 
-config({ path: ".env" });
+config({ path: ".env", quiet: true });
 
 import type { BunSQLiteDatabase } from "drizzle-orm/bun-sqlite";
 

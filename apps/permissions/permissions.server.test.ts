@@ -1,7 +1,6 @@
+import { Database } from "bun:sqlite"
 import fs from "node:fs"
-import Database from "better-sqlite3"
-import { drizzle } from "drizzle-orm/better-sqlite3"
-import type { BunSQLiteDatabase } from "drizzle-orm/bun-sqlite"
+import { type BunSQLiteDatabase, drizzle } from "drizzle-orm/bun-sqlite"
 import {
   afterAll,
   beforeAll,

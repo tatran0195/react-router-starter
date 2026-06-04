@@ -1,8 +1,8 @@
+import { Database } from "bun:sqlite"
 import fs from "node:fs"
 import { validateEvent, WebhookVerificationError } from "@polar-sh/sdk/webhooks"
-import Database from "better-sqlite3"
-import { drizzle } from "drizzle-orm/better-sqlite3"
-import type { BunSQLiteDatabase } from "drizzle-orm/bun-sqlite"
+import type { Env } from "bun"
+import { type BunSQLiteDatabase, drizzle } from "drizzle-orm/bun-sqlite"
 import { RouterContextProvider } from "react-router"
 import {
   afterAll,
@@ -44,7 +44,7 @@ vi.mock("@/email/templates.server")
 vi.mock("@/db/utils", () => ({
   db: {},
   getLocalOrRemoteDb: () => ({}),
-  getDbCredentials: () => ({})
+  getDbCredentials: () => ({}),
 }))
 
 vi.mock("@/config", () => ({
@@ -116,8 +116,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       }),
     ).rejects.toThrow("The Polar webhook secret is not set")
   })
@@ -132,8 +132,8 @@ describe("Webhook", () => {
       request: new Request("http://localhost"),
       params: {},
       context,
-      unstable_pattern: "",
-      unstable_url: new URL("http://localhost"),
+      url: new URL("http://localhost"),
+      pattern: "",
     })
     expect(response.status).toBe(403)
     expect(await response.text()).toBe("Webhook verification failed")
@@ -150,8 +150,8 @@ describe("Webhook", () => {
       request: new Request("http://localhost"),
       params: {},
       context,
-      unstable_pattern: "",
-      unstable_url: new URL("http://localhost"),
+      url: new URL("http://localhost"),
+      pattern: "",
     })
     expect(response.status).toBe(202)
     expect(await response.text()).toBe("Event not handled")
@@ -178,8 +178,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       })
       const user = await getUserByEmail(db, "new@example.com")
       if (!user) {
@@ -216,8 +216,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       })
       expect(
         await hasUserRole(db, existingUserId, "pro" as unknown as Role),
@@ -249,8 +249,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       })
 
       expect(response.status).toBe(200)
@@ -275,8 +275,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       })
       expect(response.status).toBe(200)
       expect(await response.text()).toBe("Product not found")
@@ -309,8 +309,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       })
       expect(response.status).toBe(201)
       expect(
@@ -340,8 +340,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       })
       expect(response.status).toBe(200)
       expect(await response.text()).toBe("User not found")
@@ -365,8 +365,8 @@ describe("Webhook", () => {
         request: new Request("http://localhost"),
         params: {},
         context,
-        unstable_pattern: "",
-        unstable_url: new URL("http://localhost"),
+        url: new URL("http://localhost"),
+        pattern: "",
       })
       expect(response.status).toBe(200)
       expect(await response.text()).toBe("Product not found")
