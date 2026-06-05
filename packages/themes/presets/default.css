@@ -1,0 +1,158 @@
+/* basic theme */
+:root {
+  --akaw-text-decoration: underline;
+  --akaw-text-decoration-hover: underline;
+}
+.light-mode {
+  --akaw-background-1: #fff;
+  --akaw-background-2: #f6f6f6;
+  --akaw-background-3: #e7e7e7;
+  --akaw-background-accent: #8ab4f81f;
+
+  --akaw-color-1: #1b1b1b;
+  --akaw-color-2: #757575;
+  --akaw-color-3: #8e8e8e;
+
+  --akaw-color-accent: #0099ff;
+  --akaw-border-color: #dfdfdf;
+}
+.dark-mode {
+  --akaw-background-1: #0f0f0f;
+  --akaw-background-2: #1a1a1a;
+  --akaw-background-3: #272727;
+
+  --akaw-color-1: #e7e7e7;
+  --akaw-color-2: #a4a4a4;
+  --akaw-color-3: #797979;
+
+  --akaw-color-accent: #00aeff;
+  --akaw-background-accent: #3ea6ff1f;
+
+  --akaw-border-color: #2d2d2d;
+}
+/* Document Sidebar */
+.light-mode,
+.dark-mode {
+  --akaw-sidebar-background-1: var(--akaw-background-1);
+  --akaw-sidebar-color-1: var(--akaw-color-1);
+  --akaw-sidebar-color-2: var(--akaw-color-2);
+  --akaw-sidebar-border-color: var(--akaw-border-color);
+
+  --akaw-sidebar-item-hover-background: var(--akaw-background-2);
+  --akaw-sidebar-item-hover-color: var(--akaw-sidebar-color-2);
+
+  --akaw-sidebar-item-active-background: var(--akaw-background-2);
+  --akaw-sidebar-color-active: var(--akaw-sidebar-color-1);
+
+  --akaw-sidebar-indent-border: var(--akaw-sidebar-border-color);
+  --akaw-sidebar-indent-border-hover: var(--akaw-sidebar-border-color);
+  --akaw-sidebar-indent-border-active: var(--akaw-sidebar-border-color);
+
+  --akaw-sidebar-search-background: color-mix(
+    in srgb,
+    var(--akaw-background-2),
+    var(--akaw-background-1)
+  );
+  --akaw-sidebar-search-color: var(--akaw-color-3);
+  --akaw-sidebar-search-border-color: var(--akaw-border-color);
+}
+/* advanced */
+.light-mode {
+  --akaw-color-green: #069061;
+  --akaw-color-red: #ef0006;
+  --akaw-color-yellow: #edbe20;
+  --akaw-color-blue: #0082d0;
+  --akaw-color-orange: #ff5800;
+  --akaw-color-purple: #5203d1;
+
+  --akaw-link-color: var(--akaw-color-1);
+  --akaw-link-color-hover: var(--akaw-link-color);
+
+  --akaw-button-1: rgba(0, 0, 0, 1);
+  --akaw-button-1-hover: rgba(0, 0, 0, 0.8);
+  --akaw-button-1-color: #fff;
+
+  --akaw-tooltip-background: color-mix(in srgb, #1a1a1a, transparent 10%);
+  --akaw-tooltip-color: color-mix(in srgb, #fff, transparent 15%);
+
+  --akaw-color-alert: color-mix(
+    in srgb,
+    var(--akaw-color-orange),
+    var(--akaw-color-1) 20%
+  );
+  --akaw-color-danger: color-mix(
+    in srgb,
+    var(--akaw-color-red),
+    var(--akaw-color-1) 20%
+  );
+
+  --akaw-background-alert: color-mix(
+    in srgb,
+    var(--akaw-color-orange),
+    var(--akaw-background-1) 95%
+  );
+  --akaw-background-danger: color-mix(
+    in srgb,
+    var(--akaw-color-red),
+    var(--akaw-background-1) 95%
+  );
+}
+.dark-mode {
+  --akaw-color-green: #00b648;
+  --akaw-color-red: #dc1b19;
+  --akaw-color-yellow: #ffc90d;
+  --akaw-color-blue: #4eb3ec;
+  --akaw-color-orange: #ff8d4d;
+  --akaw-color-purple: #b191f9;
+
+  --akaw-link-color: var(--akaw-color-1);
+  --akaw-link-color-hover: var(--akaw-link-color);
+
+  --akaw-button-1: rgba(255, 255, 255, 1);
+  --akaw-button-1-hover: rgba(255, 255, 255, 0.9);
+  --akaw-button-1-color: black;
+
+  --akaw-tooltip-background: color-mix(
+    in srgb,
+    var(--akaw-background-1),
+    #fff 10%
+  );
+  --akaw-tooltip-color: color-mix(in srgb, #fff, transparent 5%);
+
+  --akaw-color-danger: color-mix(
+    in srgb,
+    var(--akaw-color-red),
+    var(--akaw-background-1) 20%
+  );
+
+  --akaw-background-alert: color-mix(
+    in srgb,
+    var(--akaw-color-orange),
+    var(--akaw-background-1) 95%
+  );
+  --akaw-background-danger: color-mix(
+    in srgb,
+    var(--akaw-color-red),
+    var(--akaw-background-1) 95%
+  );
+}
+@supports (color: color(display-p3 1 1 1)) {
+  .light-mode {
+    --akaw-color-accent: color(display-p3 0 0.6 1 / 1);
+    --akaw-color-green: color(display-p3 0.023529 0.564706 0.380392 / 1);
+    --akaw-color-red: color(display-p3 0.937255 0 0.023529 / 1);
+    --akaw-color-yellow: color(display-p3 0.929412 0.745098 0.12549 / 1);
+    --akaw-color-blue: color(display-p3 0 0.509804 0.815686 / 1);
+    --akaw-color-orange: color(display-p3 1 0.4 0.02);
+    --akaw-color-purple: color(display-p3 0.321569 0.011765 0.819608 / 1);
+  }
+  .dark-mode {
+    --akaw-color-accent: color(display-p3 0.07 0.67 1);
+    --akaw-color-green: color(display-p3 0 0.713725 0.282353 / 1);
+    --akaw-color-red: color(display-p3 0.862745 0.105882 0.098039 / 1);
+    --akaw-color-yellow: color(display-p3 1 0.788235 0.05098 / 1);
+    --akaw-color-blue: color(display-p3 0.305882 0.701961 0.92549 / 1);
+    --akaw-color-orange: color(display-p3 1 0.552941 0.301961 / 1);
+    --akaw-color-purple: color(display-p3 0.694118 0.568627 0.976471 / 1);
+  }
+}

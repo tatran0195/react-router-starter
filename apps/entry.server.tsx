@@ -1,4 +1,3 @@
-import * as isbotModule from "isbot"
 import { renderToReadableStream } from "react-dom/server"
 import type { EntryContext } from "react-router"
 import { ServerRouter } from "react-router"
@@ -21,11 +20,10 @@ export default async function handleRequest(
       },
     },
   )
-  const userAgent = request.headers.get("user-agent")
-
-  if (isbotModule.isbot(userAgent)) {
-    await body.allReady
-  }
+  // Await full render before sending to prevent Flash of Unstyled Content (FOUC).
+  // Without this, the browser may receive and paint HTML chunks before the
+  // <link rel="stylesheet"> in <head> is processed, causing visible flicker.
+  await body.allReady
 
   responseHeaders.set("Content-Type", "text/html")
   return new Response(body, {

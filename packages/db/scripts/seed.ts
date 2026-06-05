@@ -5,7 +5,7 @@ async function main() {
   const db = getLocalOrRemoteDb()
   console.log("🌱 Seeding database...")
 
-  await db.insert(users).values({ email: "user@test.com" });
+  await db.insert(users).values({ email: "user@test.com" })
 
   console.log("✅ Seeding complete!")
 }

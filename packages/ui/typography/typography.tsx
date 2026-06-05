@@ -155,19 +155,19 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
 }
 
 export {
-  Heading,
-  P,
   Blockquote,
+  Heading,
   InlineCode,
-  Lead,
   Large,
-  Small,
-  Muted,
+  Lead,
   List,
+  Muted,
+  P,
+  Small,
   Table,
-  TableHeader,
   TableBody,
-  TableRow,
-  TableHead,
   TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 }

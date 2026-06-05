@@ -1,0 +1,13 @@
+/**
+ * Extends the Tailwind v4 theme with akaw design tokens,
+ * custom variants, and utilities.
+ */
+
+/* Akaw theme tokens mapped to Tailwind CSS variables */
+@import "./tailwind/theme.css";
+
+/* Custom variants (dark-mode, zoomed, hocus, highlighted) */
+@import "./tailwind/variants.css";
+
+/* Custom utility classes */
+@import "./tailwind/utilities.css";

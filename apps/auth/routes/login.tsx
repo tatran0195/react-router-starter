@@ -1,9 +1,4 @@
-import {
-  data,
-  Form,
-  Link as RouterLink,
-  redirect,
-} from "react-router"
+import { data, Form, Link as RouterLink, redirect } from "react-router"
 import { z } from "zod"
 import {
   generateOTP,
@@ -168,8 +163,8 @@ export default function Login({
           expiresAt={expiresAt}
         />
         <div className="flex flex-col items-center gap-2">
-          <span className="text-sm text-muted-foreground">or</span>
-          <Link asChild className="w-full sm:w-80 justify-center">
+          <span className="text-muted-foreground text-sm">or</span>
+          <Link asChild className="w-full justify-center sm:w-80">
             <RouterLink to="/auth/github/login">Login with GitHub</RouterLink>
           </Link>
         </div>

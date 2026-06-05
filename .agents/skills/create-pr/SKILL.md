@@ -18,15 +18,15 @@ git checkout -b <type>/<short-description>
 
 If already on a non-default branch, use it as-is.
 
-2. **Stage and commit changes** (follow repo conventions for commit messages).
+1. **Stage and commit changes** (follow repo conventions for commit messages).
 
-3. **Push the branch:**
+1. **Push the branch:**
 
 ```bash
 git push -u origin HEAD
 ```
 
-4. **Create the PR:**
+1. **Create the PR:**
 
 ```bash
 gh pr create --title "<type>(<scope>): <description>" --body "$(cat <<'EOF'
@@ -41,7 +41,7 @@ EOF
 
 When creating a new branch, use the conventional format:
 
-```
+```text
 <type>/<short-description>
 ```
 
@@ -50,7 +50,7 @@ When creating a new branch, use the conventional format:
 
 **Examples:**
 
-```
+```text
 feat/add-user-authentication
 fix/resolve-login-redirect-loop
 chore/upgrade-dependencies
@@ -62,7 +62,7 @@ refactor/extract-payment-service
 
 Use the [Conventional Commits](https://www.conventionalcommits.org/) format:
 
-```
+```text
 <type>(<optional-scope>): <description>
 ```
 
@@ -72,7 +72,7 @@ Use the [Conventional Commits](https://www.conventionalcommits.org/) format:
 
 **Examples:**
 
-```
+```text
 feat(auth): add magic link login flow
 fix(payments): resolve webhook signature validation
 chore: upgrade React to v19
@@ -85,7 +85,7 @@ refactor(db): extract query builder utilities
 Pick the type based on the nature of the changes:
 
 | Change | Type |
-|--------|------|
+| -------- | ---- |
 | New feature or capability | `feat` |
 | Bug fix | `fix` |
 | Maintenance, deps, config | `chore` |

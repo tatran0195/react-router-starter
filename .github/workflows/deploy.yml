@@ -45,6 +45,9 @@ jobs:
       - name: 💎 Quality check
         run: bunx biome ci
 
+      - name: 📝 Markdown Lint
+        run: bun run lint:md
+
   types:
     name: ʦ Types check
     runs-on: ubuntu-latest

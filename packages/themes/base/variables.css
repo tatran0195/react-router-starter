@@ -1,0 +1,109 @@
+:root {
+  --akaw-border-width: 0.5px;
+  --akaw-radius: 3px;
+  --akaw-radius-lg: 6px;
+  --akaw-radius-xl: 8px;
+
+  /* TYPOGRAPHY ------------------------------------ */
+  --akaw-font:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --akaw-font-code:
+    "JetBrains Mono", ui-monospace, Menlo, Monaco,
+    "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", "Oxygen Mono",
+    "Ubuntu Monospace", "Source Code Pro", "Fira Mono", "Droid Sans Mono",
+    "Courier New", monospace;
+
+  /** Font sizes for rendered text content (editor styles or static content) */
+  --akaw-heading-1: 24px; /* Editor Page heading */
+  --akaw-page-description: 16px;
+  --akaw-heading-2: 20px; /* Editor section headings */
+  --akaw-heading-3: 16px;
+  --akaw-heading-4: 16px;
+  --akaw-heading-5: 16px;
+  --akaw-heading-6: 16px;
+
+  --akaw-paragraph: 16px;
+  --akaw-small: 14px;
+  --akaw-mini: 13px;
+  --akaw-micro: 12px;
+  --akaw-bold: 600;
+  --akaw-semibold: 500;
+  --akaw-regular: 400;
+
+  /* Font sizes for interactive applications (not rendered text content) */
+  --akaw-font-size-1: 21px;
+  --akaw-font-size-2: 16px;
+  --akaw-font-size-3: 14px;
+  --akaw-font-size-4: 13px;
+  --akaw-font-size-5: 12px;
+  --akaw-font-size-6: 12px;
+  --akaw-font-size-7: 10px;
+
+  --akaw-line-height-1: 32px;
+  --akaw-line-height-2: 24px;
+  --akaw-line-height-3: 20px;
+  --akaw-line-height-4: 18px;
+  --akaw-line-height-5: 16px;
+
+  --akaw-font-normal: 400;
+  --akaw-font-medium: 500;
+  --akaw-font-bold: 700;
+
+  --akaw-text-decoration: none;
+  --akaw-text-decoration-hover: underline;
+  --akaw-link-font-weight: inherit;
+
+  --akaw-sidebar-indent: 20px;
+  --akaw-sidebar-padding: 12px;
+}
+.dark-mode {
+  color-scheme: dark;
+  --akaw-scrollbar-color: rgba(255, 255, 255, 0.18);
+  --akaw-scrollbar-color-active: rgba(255, 255, 255, 0.36);
+
+  --akaw-shadow-1: 0 1px 3px 0 rgb(0, 0, 0, 0.1);
+  --akaw-shadow-2:
+    0 0 0 0.5px var(--akaw-border-color), rgba(15, 15, 15, 0.2) 0px 3px 6px,
+    rgba(15, 15, 15, 0.4) 0px 9px 24px;
+
+  --akaw-lifted-brightness: 1.45;
+  --akaw-backdrop-brightness: 0.5;
+
+  --akaw-text-decoration-color: currentColor;
+  --akaw-text-decoration-color-hover: currentColor;
+}
+.light-mode {
+  color-scheme: light;
+  --akaw-scrollbar-color-active: rgba(0, 0, 0, 0.36);
+  --akaw-scrollbar-color: rgba(0, 0, 0, 0.18);
+
+  --akaw-shadow-1: 0 1px 3px 0 rgba(0, 0, 0, 0.11);
+  --akaw-shadow-2:
+    rgba(0, 0, 0, 0.08) 0px 13px 20px 0px, rgba(0, 0, 0, 0.08) 0px 3px 8px 0px,
+    #eeeeed 0px 0 0 0.5px;
+
+  --akaw-lifted-brightness: 1;
+  --akaw-backdrop-brightness: 1;
+
+  --akaw-text-decoration-color: currentColor;
+  --akaw-text-decoration-color-hover: currentColor;
+}
+/* On some browsers, the light color scheme takes precedence when the light mode is active */
+.light-mode .dark-mode {
+  color-scheme: dark !important;
+}
+@media (max-width: 460px) {
+  :root {
+    --akaw-font-size-1: 22px;
+    --akaw-font-size-2: 14px;
+    --akaw-font-size-3: 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --akaw-heading-1: 24px;
+    --akaw-page-description: 20px;
+  }
+}

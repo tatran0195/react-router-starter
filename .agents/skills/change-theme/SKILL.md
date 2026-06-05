@@ -31,7 +31,7 @@ The file contains three main sections:
 ## Available Color Variables
 
 | Variable | Purpose |
-|----------|---------|
+| -------- | ------- |
 | `--background` | Page background |
 | `--foreground` | Default text color |
 | `--card` | Card backgrounds |

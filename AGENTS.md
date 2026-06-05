@@ -16,7 +16,7 @@ PageZERO is a full-stack TypeScript web application starter built for Bun. It us
 
 ## Project Structure
 
-```
+```text
 ├── apps/                    # Feature modules (domain-specific code)
 │   ├── auth/               # Authentication (login, logout, session management)
 │   ├── content/            # Marketing pages and content components
@@ -31,9 +31,12 @@ PageZERO is a full-stack TypeScript web application starter built for Bun. It us
 │   ├── crypto/            # Cryptographic utilities
 │   ├── db/                # Database schema, migrations, scripts
 │   ├── generate/          # Code generation templates
+│   ├── schemas/           # JSON schema definitions
+│   ├── themes/            # CSS design system, theme presets
 │   ├── types/             # Shared TypeScript types
 │   ├── ui/                # UI component library (shadcn-style)
-│   └── ui-lite/           # Lightweight UI components (no external deps)
+│   ├── ui-lite/           # Lightweight UI components (no external deps)
+│   └── validation/        # Custom validation library
 │
 ├── e2e/                    # Playwright end-to-end tests
 └── public/                 # Static assets
@@ -69,7 +72,7 @@ import { getUserId } from "@/user"
 
 Each UI component follows this pattern:
 
-```
+```text
 component-name/
 ├── index.ts              # Re-exports public API
 ├── component-name.tsx    # Component implementation
@@ -104,7 +107,9 @@ Routes use React Router v7 conventions with typed loaders:
 ```typescript
 import type { Route } from "./+types/module"
 
-export async function loader({ context: { db, session } }: Route.LoaderArgs) {
+export async function loader({ request, context }: Route.LoaderArgs) {
+  const db = context.get(dbContext)
+  const { session } = context.get(authContext)
   // Access db (Drizzle), session from context
   return Response.json({ data })
 }
@@ -181,6 +186,7 @@ export const Primary: Story = {
 - Tailwind classes: sorted automatically via `useSortedClasses` rule
 
 Run checks:
+
 ```bash
 bun run check        # Check formatting and linting
 bun run check:fix    # Auto-fix issues
@@ -217,7 +223,7 @@ bun run generate     # Generate new component scaffold
 3. Add routes in `routes/` subfolder
 4. Add components in `components/` subfolder
 5. If database tables needed, add `db/schema.ts`
-6. Register routes in `apps/core/routes.ts`
+6. Register routes in `apps/routes.ts`
 
 ### New Database Table
 
@@ -249,9 +255,9 @@ GitHub Actions workflow (`.github/workflows/deploy.yml`):
 ## Key Files Reference
 
 | File | Purpose |
-|------|---------|
-| `apps/core/routes.ts` | Route definitions |
-| `apps/core/root.tsx` | App shell/layout |
+| ------ | -------- |
+| `apps/routes.ts` | Route definitions |
+| `apps/root.tsx` | App shell/layout |
 | `packages/db/schema.ts` | Database schema exports |
 | `packages/config/index.ts` | App configuration |
 | `vite.config.ts` | Vite + Vitest configuration |

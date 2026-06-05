@@ -1,0 +1,102 @@
+.light-mode {
+  color-scheme: light;
+  --akaw-color-1: #584c27;
+  --akaw-color-2: #616161;
+  --akaw-color-3: #a89f84;
+  --akaw-color-accent: #b58900;
+  --akaw-background-1: #fdf6e3;
+  --akaw-background-2: #eee8d5;
+  --akaw-background-3: #ddd6c1;
+  --akaw-background-accent: #b589001f;
+
+  --akaw-border-color: #ded8c8;
+  --akaw-scrollbar-color: rgba(0, 0, 0, 0.18);
+  --akaw-scrollbar-color-active: rgba(0, 0, 0, 0.36);
+  --akaw-lifted-brightness: 1;
+  --akaw-backdrop-brightness: 1;
+
+  --akaw-shadow-1: 0 1px 3px 0 rgba(0, 0, 0, 0.11);
+  --akaw-shadow-2:
+    rgba(0, 0, 0, 0.08) 0px 13px 20px 0px, rgba(0, 0, 0, 0.08) 0px 3px 8px 0px,
+    #eeeeed 0px 0 0 1px;
+
+  --akaw-button-1: rgb(49 53 56);
+  --akaw-button-1-color: #fff;
+  --akaw-button-1-hover: rgb(28 31 33);
+
+  --akaw-color-red: #b91c1c;
+  --akaw-color-orange: #a16207;
+  --akaw-color-green: #047857;
+  --akaw-color-blue: #1d4ed8;
+  --akaw-color-purple: #6d28d9;
+}
+
+.dark-mode {
+  color-scheme: dark;
+  --akaw-color-1: #fff;
+  --akaw-color-2: #cccccc;
+  --akaw-color-3: #6d8890;
+  --akaw-color-accent: #007acc;
+  --akaw-background-1: #00212b;
+  --akaw-background-2: #012b36;
+  --akaw-background-3: #004052;
+  --akaw-background-accent: #015a6f;
+
+  --akaw-border-color: #2f4851;
+  --akaw-scrollbar-color: rgba(255, 255, 255, 0.24);
+  --akaw-scrollbar-color-active: rgba(255, 255, 255, 0.48);
+  --akaw-lifted-brightness: 1.45;
+  --akaw-backdrop-brightness: 0.5;
+
+  --akaw-shadow-1: 0 1px 3px 0 rgb(0, 0, 0, 0.1);
+  --akaw-shadow-2:
+    rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px,
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  --akaw-button-1: #f6f6f6;
+  --akaw-button-1-color: #000;
+  --akaw-button-1-hover: #e7e7e7;
+
+  --akaw-color-green: #00b648;
+  --akaw-color-red: #dc1b19;
+  --akaw-color-yellow: #ffc90d;
+  --akaw-color-blue: #4eb3ec;
+  --akaw-color-orange: #ff8d4d;
+  --akaw-color-purple: #b191f9;
+}
+
+/* Sidebar */
+.light-mode .t-doc__sidebar {
+  --akaw-sidebar-background-1: var(--akaw-background-1);
+  --akaw-sidebar-item-hover-color: currentColor;
+  --akaw-sidebar-item-hover-background: var(--akaw-background-2);
+  --akaw-sidebar-item-active-background: var(--akaw-background-accent);
+  --akaw-sidebar-border-color: var(--akaw-border-color);
+  --akaw-sidebar-color-1: var(--akaw-color-1);
+  --akaw-sidebar-color-2: var(--akaw-color-2);
+  --akaw-sidebar-color-active: var(--akaw-color-accent);
+  --akaw-sidebar-search-background: var(--akaw-background-2);
+  --akaw-sidebar-search-border-color: var(--akaw-sidebar-search-background);
+  --akaw-sidebar-search--color: var(--akaw-color-3);
+}
+
+.dark-mode .t-doc__sidebar {
+  --akaw-sidebar-background-1: var(--akaw-background-1);
+  --akaw-sidebar-item-hover-color: currentColor;
+  --akaw-sidebar-item-hover-background: var(--akaw-background-2);
+  --akaw-sidebar-item-active-background: var(--akaw-background-accent);
+  --akaw-sidebar-border-color: var(--akaw-border-color);
+  --akaw-sidebar-color-1: var(--akaw-color-1);
+  --akaw-sidebar-color-2: var(--akaw-color-2);
+  --akaw-sidebar-color-active: var(--akaw-sidebar-color-1);
+  --akaw-sidebar-search-background: var(--akaw-background-2);
+  --akaw-sidebar-search-border-color: var(--akaw-sidebar-search-background);
+  --akaw-sidebar-search--color: var(--akaw-color-3);
+}
+*::selection {
+  background-color: color-mix(
+    in srgb,
+    var(--akaw-color-accent),
+    transparent 70%
+  );
+}

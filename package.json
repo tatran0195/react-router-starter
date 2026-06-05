@@ -45,10 +45,10 @@
     "test:e2e:ui": "playwright test --ui --project=e2e",
     "test:smoke": "playwright test --project=smoke",
     "test:watch": "bun run db:export && bun --bun vitest watch",
-    "dev:email": "email dev -d ./apps/email/templates -p 3001"
+    "dev:email": "email dev -d ./apps/email/templates -p 3001",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#build\" \"#dist\" \"#coverage\" \"#.git\" --config .markdownlint.json"
   },
   "dependencies": {
-    "@polar-sh/sdk": "0.47.1",
     "@react-router/node": "7.16.0",
     "@react-router/serve": "7.16.0",
     "class-variance-authority": "0.7.1",
@@ -90,6 +90,7 @@
     "drizzle-kit": "0.31.10",
     "fast-glob": "3.3.3",
     "happy-dom": "20.10.1",
+    "markdownlint-cli2": "0.22.1",
     "rollup-plugin-visualizer": "7.0.1",
     "storybook": "10.4.2",
     "svgo": "4.0.1",

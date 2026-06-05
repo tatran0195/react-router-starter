@@ -1,3 +1,4 @@
+import type { Env } from "bun"
 import config from "@/config"
 import { sendEmail } from "./email.server"
 import AccessFailureEmail from "./templates/access.failure"

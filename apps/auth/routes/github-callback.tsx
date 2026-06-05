@@ -22,7 +22,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const db = context.get(dbContext)
   const { session, commitSession } = context.get(authContext)
   const env = context.get(envContext)
-  
+
   const clientId = env.GITHUB_CLIENT_ID
   const clientSecret = env.GITHUB_CLIENT_SECRET
 
@@ -33,11 +33,11 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const url = new URL(request.url)
   const code = url.searchParams.get("code")
   const state = url.searchParams.get("state")
-  
+
   // Verify state
   const cookieHeader = request.headers.get("Cookie")
   const cookies = Object.fromEntries(
-    cookieHeader?.split("; ").map((c) => c.split("=")) ?? []
+    cookieHeader?.split("; ").map((c) => c.split("=")) ?? [],
   )
   const storedState = cookies["github_oauth_state"]
 
@@ -46,19 +46,22 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   }
 
   // Exchange code for token
-  const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
+  const tokenResponse = await fetch(
+    "https://github.com/login/oauth/access_token",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        client_id: clientId,
+        client_secret: clientSecret,
+        code,
+        redirect_uri: `${url.origin}/auth/github/callback`,
+      }),
     },
-    body: JSON.stringify({
-      client_id: clientId,
-      client_secret: clientSecret,
-      code,
-      redirect_uri: `${url.origin}/auth/github/callback`,
-    }),
-  })
+  )
 
   if (!tokenResponse.ok) {
     return redirect("/login?error=Failed+to+exchange+token")
@@ -83,7 +86,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   }
 
   const emails = (await emailsResponse.json()) as GitHubEmailResponse[]
-  
+
   // Find primary and verified email
   const primaryEmail = emails.find((email) => email.primary && email.verified)
 

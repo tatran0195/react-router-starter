@@ -1,0 +1,135 @@
+/* basic theme */
+:root {
+  --akaw-text-decoration: underline;
+  --akaw-text-decoration-hover: underline;
+}
+.light-mode {
+  --akaw-background-1: #f9f6f0;
+  --akaw-background-2: #f2efe8;
+  --akaw-background-3: #e9e7e2;
+  --akaw-border-color: rgba(203, 165, 156, 0.6);
+
+  --akaw-color-1: #c75549;
+  --akaw-color-2: #c75549;
+  --akaw-color-3: #c75549;
+
+  --akaw-color-accent: #c75549;
+  --akaw-background-accent: #dcbfa81f;
+
+  --akaw-code-language-color-supersede: var(--akaw-color-1);
+}
+.dark-mode {
+  --akaw-background-1: #140507;
+  --akaw-background-2: #20090c;
+  --akaw-background-3: #321116;
+  --akaw-border-color: #3c3031;
+
+  --akaw-color-1: rgba(255, 255, 255, 0.9);
+  --akaw-color-2: rgba(255, 255, 255, 0.62);
+  --akaw-color-3: rgba(255, 255, 255, 0.44);
+
+  --akaw-color-accent: rgba(255, 255, 255, 0.9);
+  --akaw-background-accent: #441313;
+
+  --akaw-code-language-color-supersede: var(--akaw-color-1);
+}
+
+/* Document Sidebar */
+.light-mode .t-doc__sidebar,
+.dark-mode .t-doc__sidebar {
+  --akaw-sidebar-background-1: var(--akaw-background-1);
+  --akaw-sidebar-color-1: var(--akaw-color-1);
+  --akaw-sidebar-color-2: var(--akaw-color-2);
+  --akaw-sidebar-border-color: var(--akaw-border-color);
+
+  --akaw-sidebar-item-hover-color: currentColor;
+  --akaw-sidebar-item-hover-background: var(--akaw-background-2);
+
+  --akaw-sidebar-item-active-background: var(--akaw-background-3);
+  --akaw-sidebar-color-active: var(--akaw-color-accent);
+
+  --akaw-sidebar-search-background: rgba(255, 255, 255, 0.1);
+  --akaw-sidebar-search-color: var(--akaw-color-3);
+  --akaw-sidebar-search-border-color: var(--akaw-border-color);
+  z-index: 1;
+}
+/* advanced */
+.light-mode {
+  --akaw-color-green: #09533a;
+  --akaw-color-red: #aa181d;
+  --akaw-color-yellow: #ab8d2b;
+  --akaw-color-blue: #19689a;
+  --akaw-color-orange: #b26c34;
+  --akaw-color-purple: #4c2191;
+
+  --akaw-button-1: rgba(0, 0, 0, 1);
+  --akaw-button-1-hover: rgba(0, 0, 0, 0.8);
+  --akaw-button-1-color: #fff;
+}
+.dark-mode {
+  --akaw-color-green: rgba(69, 255, 165, 0.823);
+  --akaw-color-red: #ff8589;
+  --akaw-color-yellow: #ffcc4d;
+  --akaw-color-blue: #6bc1fe;
+  --akaw-color-orange: #f98943;
+  --akaw-color-purple: #b191f9;
+
+  --akaw-button-1: rgba(255, 255, 255, 1);
+  --akaw-button-1-hover: rgba(255, 255, 255, 0.9);
+  --akaw-button-1-color: black;
+}
+/* Custom Theme */
+.dark-mode h2.t-editor__heading,
+.dark-mode .t-editor__page-title h1,
+.dark-mode h1.section-header:not(::selection),
+.dark-mode .markdown h1,
+.dark-mode .markdown h2,
+.dark-mode .markdown h3,
+.dark-mode .markdown h4,
+.dark-mode .markdown h5,
+.dark-mode .markdown h6 {
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    to right bottom,
+    rgb(255, 255, 255) 30%,
+    rgba(255, 255, 255, 0.38)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.light-mode .t-doc__sidebar {
+  --akaw-sidebar-search-background: white;
+}
+.examples .akaw-card-footer {
+  --akaw-background-3: transparent;
+  padding-top: 0;
+}
+/* Hero section flare */
+.section-flare {
+  overflow-x: hidden;
+  height: 100vh;
+  left: initial;
+}
+.section-flare-item:nth-of-type(1) {
+  background: #d25019;
+  position: relative;
+  top: -150px;
+  right: -400px;
+  width: 80vw;
+  height: 500px;
+  margin-top: -150px;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+}
+.light-mode .section-flare {
+  display: none;
+}
+*::selection {
+  background-color: color-mix(in srgb, var(--akaw-color-red), transparent 75%);
+}
+
+/* document layout */
+.dark-mode .t-doc .layout-content {
+  background: transparent;
+}

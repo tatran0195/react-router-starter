@@ -1,0 +1,16 @@
+/* Tailwind CSS v4 */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Akaw theme: tokens, variants, utilities */
+@import "./tailwind.css";
+
+/* Akaw base: CSS variables (colors, typography, spacing) + dark/light presets */
+@import "./style.css";
+
+/* Shadcn/ui: token mapping + component base styles */
+@import "./shadcn.css";
+
+/* Scan all app and package source files for utility classes */
+@source "../../apps";
+@source "../../packages";

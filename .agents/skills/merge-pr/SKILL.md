@@ -46,7 +46,7 @@ After prerequisites pass:
 gh pr merge --squash --delete-branch
 ```
 
-2. **Switch back to main and pull latest:**
+1. **Switch back to main and pull latest:**
 
 ```bash
 git checkout main && git pull

@@ -1,0 +1,110 @@
+/* basic theme */
+:root {
+  --akaw-text-decoration: underline;
+  --akaw-text-decoration-hover: underline;
+}
+
+.dark-mode {
+  --akaw-background-1: #131313;
+  --akaw-background-2: #1d1d1d;
+  --akaw-background-3: #272727;
+  --akaw-background-card: #1d1d1d;
+
+  --akaw-color-1: rgba(255, 255, 255, 0.9);
+  --akaw-color-2: rgba(255, 255, 255, 0.62);
+  --akaw-color-3: rgba(255, 255, 255, 0.44);
+
+  --akaw-color-accent: var(--akaw-color-1);
+  --akaw-background-accent: var(--akaw-background-3);
+
+  --akaw-border-color: #2a2b2a;
+}
+
+.light-mode,
+.light-mode .dark-mode {
+  --akaw-background-1: #f9f9f9;
+  --akaw-background-2: #f1f1f1;
+  --akaw-background-3: #e7e7e7;
+  --akaw-background-card: #fff;
+
+  --akaw-color-1: #1b1b1b;
+  --akaw-color-2: #757575;
+  --akaw-color-3: #8e8e8e;
+
+  --akaw-color-accent: var(--akaw-color-1);
+  --akaw-background-accent: var(--akaw-background-3);
+
+  --akaw-border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Document Sidebar */
+.t-doc__sidebar {
+  --akaw-color-green: var(--akaw-color-1);
+  --akaw-color-red: var(--akaw-color-1);
+  --akaw-color-yellow: var(--akaw-color-1);
+  --akaw-color-blue: var(--akaw-color-1);
+  --akaw-color-orange: var(--akaw-color-1);
+  --akaw-color-purple: var(--akaw-color-1);
+}
+
+.light-mode .t-doc__sidebar,
+.dark-mode .t-doc__sidebar {
+  --akaw-sidebar-background-1: var(--akaw-background-1);
+  --akaw-sidebar-color-1: var(--akaw-color-1);
+  --akaw-sidebar-color-2: var(--akaw-color-2);
+  --akaw-sidebar-border-color: var(--akaw-border-color);
+
+  --akaw-sidebar-item-hover-background: var(--akaw-background-2);
+  --akaw-sidebar-item-hover-color: currentColor;
+
+  --akaw-sidebar-item-active-background: var(--akaw-background-accent);
+  --akaw-sidebar-color-active: var(--akaw-color-accent);
+
+  --akaw-sidebar-search-background: transparent;
+  --akaw-sidebar-search-color: var(--akaw-color-3);
+  --akaw-sidebar-search-border-color: var(--akaw-border-color);
+}
+/* advanced */
+.light-mode .dark-mode,
+.light-mode {
+  --akaw-color-green: #069061;
+  --akaw-color-red: #ef0006;
+  --akaw-color-yellow: #edbe20;
+  --akaw-color-blue: #0082d0;
+  --akaw-color-orange: #fb892c;
+  --akaw-color-purple: #5203d1;
+
+  --akaw-button-1: rgba(0, 0, 0, 1);
+  --akaw-button-1-hover: rgba(0, 0, 0, 0.8);
+  --akaw-button-1-color: #fff;
+}
+.dark-mode {
+  --akaw-color-green: #00b648;
+  --akaw-color-red: #dd2f2c;
+  --akaw-color-yellow: #ffc90d;
+  --akaw-color-blue: #4eb3ec;
+  --akaw-color-orange: #ff8d4d;
+  --akaw-color-purple: #b191f9;
+
+  --akaw-button-1: rgba(255, 255, 255, 1);
+  --akaw-button-1-hover: rgba(255, 255, 255, 0.9);
+  --akaw-button-1-color: black;
+}
+
+.akaw-api-client__item,
+.akaw-card,
+.dark-mode .dark-mode.akaw-card {
+  --akaw-background-1: var(--akaw-background-card);
+  --akaw-background-2: var(--akaw-background-1);
+  --akaw-background-3: var(--akaw-background-1);
+}
+.dark-mode .dark-mode.akaw-card {
+  --akaw-background-3: var(--akaw-background-3);
+}
+
+.light-mode *::selection {
+  background-color: color-mix(in srgb, var(--akaw-color-blue), transparent 70%);
+}
+.dark-mode *::selection {
+  background-color: color-mix(in srgb, var(--akaw-color-blue), transparent 50%);
+}

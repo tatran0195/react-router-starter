@@ -1,0 +1,73 @@
+.light-mode {
+  color-scheme: light;
+  --akaw-color-1: #1c1e21;
+  --akaw-color-2: #757575;
+  --akaw-color-3: #8e8e8e;
+  --akaw-color-disabled: #b4b1b1;
+  --akaw-color-ghost: #a7a7a7;
+  --akaw-color-accent: #2f8555;
+  --akaw-background-1: #fff;
+  --akaw-background-2: #f5f5f5;
+  --akaw-background-3: #ededed;
+  --akaw-background-4: rgba(0, 0, 0, 0.06);
+  --akaw-background-accent: #2f85551f;
+
+  --akaw-border-color: rgba(0, 0, 0, 0.1);
+  --akaw-scrollbar-color: rgba(0, 0, 0, 0.18);
+  --akaw-scrollbar-color-active: rgba(0, 0, 0, 0.36);
+  --akaw-lifted-brightness: 1;
+  --akaw-backdrop-brightness: 1;
+
+  --akaw-shadow-1: 0 1px 3px 0 rgba(0, 0, 0, 0.11);
+  --akaw-shadow-2:
+    rgba(0, 0, 0, 0.08) 0px 13px 20px 0px, rgba(0, 0, 0, 0.08) 0px 3px 8px 0px,
+    #eeeeed 0px 0 0 1px;
+
+  --akaw-button-1: rgb(49 53 56);
+  --akaw-button-1-color: #fff;
+  --akaw-button-1-hover: rgb(28 31 33);
+
+  --akaw-color-green: #007300;
+  --akaw-color-red: #af272b;
+  --akaw-color-yellow: #b38200;
+  --akaw-color-blue: #3b8ba5;
+  --akaw-color-orange: #fb892c;
+  --akaw-color-purple: #5203d1;
+}
+
+.dark-mode {
+  color-scheme: dark;
+  --akaw-color-1: rgba(255, 255, 255, 0.9);
+  --akaw-color-2: rgba(255, 255, 255, 0.62);
+  --akaw-color-3: rgba(255, 255, 255, 0.44);
+  --akaw-color-disabled: rgba(255, 255, 255, 0.34);
+  --akaw-color-ghost: rgba(255, 255, 255, 0.26);
+  --akaw-color-accent: #27c2a0;
+  --akaw-background-1: #1b1b1d;
+  --akaw-background-2: #242526;
+  --akaw-background-3: #3b3b3b;
+  --akaw-background-4: rgba(255, 255, 255, 0.06);
+  --akaw-background-accent: #27c2a01f;
+
+  --akaw-border-color: rgba(255, 255, 255, 0.1);
+  --akaw-scrollbar-color: rgba(255, 255, 255, 0.24);
+  --akaw-scrollbar-color-active: rgba(255, 255, 255, 0.48);
+  --akaw-lifted-brightness: 1.45;
+  --akaw-backdrop-brightness: 0.5;
+
+  --akaw-shadow-1: 0 1px 3px 0 rgb(0, 0, 0, 0.1);
+  --akaw-shadow-2:
+    rgba(15, 15, 15, 0.2) 0px 3px 6px, rgba(15, 15, 15, 0.4) 0px 9px 24px,
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  --akaw-button-1: #f6f6f6;
+  --akaw-button-1-color: #000;
+  --akaw-button-1-hover: #e7e7e7;
+
+  --akaw-color-green: #26b226;
+  --akaw-color-red: #fb565b;
+  --akaw-color-yellow: #ffc426;
+  --akaw-color-blue: #6ecfef;
+  --akaw-color-orange: #ff8d4d;
+  --akaw-color-purple: #b191f9;
+}

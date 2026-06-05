@@ -1,0 +1,103 @@
+/* basic theme */
+.light-mode {
+  --akaw-background-1: #f3f3ee;
+  --akaw-background-2: #e8e8e3;
+  --akaw-background-3: #e4e4df;
+  --akaw-border-color: rgba(215, 215, 206, 0.85);
+
+  --akaw-color-1: #1b1b1b;
+  --akaw-color-2: #757575;
+  --akaw-color-3: #8e8e8e;
+
+  --akaw-color-accent: #1763a6;
+  --akaw-background-accent: #1f648e1f;
+}
+.dark-mode {
+  --akaw-background-1: #09090b;
+  --akaw-background-2: #18181b;
+  --akaw-background-3: #2c2c30;
+  --akaw-border-color: rgba(255, 255, 255, 0.17);
+
+  --akaw-color-1: #fafafa;
+  --akaw-color-2: rgb(161, 161, 170);
+  --akaw-color-3: rgba(255, 255, 255, 0.533);
+
+  --akaw-color-accent: #4eb3ec;
+  --akaw-background-accent: #8ab4f81f;
+}
+/* Document Sidebar */
+.light-mode .t-doc__sidebar,
+.dark-mode .t-doc__sidebar {
+  --akaw-sidebar-background-1: var(--akaw-background-1);
+  --akaw-sidebar-color-1: var(--akaw-color-1);
+  --akaw-sidebar-color-2: var(--akaw-color-2);
+  --akaw-sidebar-border-color: var(--akaw-border-color);
+
+  --akaw-sidebar-item-hover-background: var(--akaw-background-2);
+  --akaw-sidebar-item-hover-color: currentColor;
+
+  --akaw-sidebar-item-active-background: var(--akaw-background-3);
+  --akaw-sidebar-color-active: var(--akaw-color-1);
+
+  --akaw-sidebar-search-background: var(--akaw-background-1);
+  --akaw-sidebar-search-border-color: var(--akaw-border-color);
+  --akaw-sidebar-search-color: var(--akaw-color-3);
+}
+
+/* advanced */
+.light-mode {
+  --akaw-color-green: #17803d;
+  --akaw-color-red: #e10909;
+  --akaw-color-yellow: #edbe20;
+  --akaw-color-blue: #1763a6;
+  --akaw-color-orange: #e25b09;
+  --akaw-color-purple: #5c3993;
+
+  --akaw-button-1: rgba(0, 0, 0, 1);
+  --akaw-button-1-hover: rgba(0, 0, 0, 0.8);
+  --akaw-button-1-color: #fff;
+}
+.dark-mode {
+  --akaw-color-green: #30a159;
+  --akaw-color-red: #dc1b19;
+  --akaw-color-yellow: #eec644;
+  --akaw-color-blue: #2b7abf;
+  --akaw-color-orange: #f07528;
+  --akaw-color-purple: #7a59b1;
+
+  --akaw-button-1: rgba(255, 255, 255, 1);
+  --akaw-button-1-hover: rgba(255, 255, 255, 0.9);
+  --akaw-button-1-color: black;
+}
+.dark-mode h2.t-editor__heading,
+.dark-mode .t-editor__page-title h1,
+.dark-mode h1.section-header:not(::selection),
+.dark-mode .markdown h1,
+.dark-mode .markdown h2,
+.dark-mode .markdown h3,
+.dark-mode .markdown h4,
+.dark-mode .markdown h5,
+.dark-mode .markdown h6 {
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    to right bottom,
+    rgb(255, 255, 255) 30%,
+    rgba(255, 255, 255, 0.38)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.light-mode *::selection {
+  background-color: color-mix(
+    in srgb,
+    var(--akaw-color-accent),
+    transparent 70%
+  );
+}
+.dark-mode *::selection {
+  background-color: color-mix(
+    in srgb,
+    var(--akaw-color-accent),
+    transparent 50%
+  );
+}
