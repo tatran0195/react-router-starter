@@ -1,7 +1,6 @@
 import defaultFonts from "./fonts/fonts.css?inline"
 import alternateTheme from "./presets/alternate.css?inline"
 import bluePlanetTheme from "./presets/bluePlanet.css?inline"
-import customThemeStarter from "./presets/custom-theme-starter.css?inline"
 import deepSpaceTheme from "./presets/deepSpace.css?inline"
 import defaultTheme from "./presets/default.css?inline"
 import elysiajsTheme from "./presets/elysiajs.css?inline"
@@ -15,8 +14,6 @@ import saturnTheme from "./presets/saturn.css?inline"
 import solarizedTheme from "./presets/solarized.css?inline"
 
 export { hasObtrusiveScrollbars } from "./utilities/has-obtrusive-scrollbars"
-
-import { nanoid } from "nanoid"
 
 // Export all presets for easier access
 export {
@@ -199,22 +196,6 @@ export const presets = {
 
 /** List of available theme presets */
 export const themePresets = Object.values(presets)
-
-/** Starter custom theme styles with all variables and options */
-export const getStarterTheme = (name: string): Theme => ({
-  name,
-  slug: name
-    .normalize("NFC")
-    .toLowerCase()
-    .trim()
-    .replace(/[^\p{L}\p{M}\p{N}\s-]/gu, "")
-    .replace(/[\s-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 255),
-  description: "",
-  uid: nanoid(),
-  theme: customThemeStarter,
-})
 
 /** Get the theme and base variables for a given theme */
 export const getThemeStyles = (

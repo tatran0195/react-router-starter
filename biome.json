@@ -24,6 +24,7 @@
       "recommended": true,
       "suspicious": {
         "noTsIgnore": "off",
+        "noExplicitAny": "off",
         "noUnknownAtRules": "off"
       },
       "style": {
@@ -37,6 +38,9 @@
             "functions": ["clsx", "cn", "cva"]
           }
         }
+      },
+      "complexity": {
+        "noImportantStyles": "off"
       }
     }
   },

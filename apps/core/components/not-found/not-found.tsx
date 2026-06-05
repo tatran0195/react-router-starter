@@ -37,7 +37,11 @@ const GlitchNumber = () => (
       aria-hidden
       className="pointer-events-none absolute inset-0 font-black text-[10rem] text-primary/30 leading-none sm:text-[14rem]"
       animate={{ x: [-2, 2, -2], opacity: [0.3, 0.7, 0.3] }}
-      transition={{ duration: 0.15, repeat: Number.POSITIVE_INFINITY, repeatDelay: 3 }}
+      transition={{
+        duration: 0.15,
+        repeat: Number.POSITIVE_INFINITY,
+        repeatDelay: 3,
+      }}
     >
       404
     </motion.span>
@@ -45,7 +49,12 @@ const GlitchNumber = () => (
       aria-hidden
       className="pointer-events-none absolute inset-0 font-black text-[10rem] text-destructive/20 leading-none sm:text-[14rem]"
       animate={{ x: [2, -2, 2], opacity: [0.2, 0.5, 0.2] }}
-      transition={{ duration: 0.15, repeat: Number.POSITIVE_INFINITY, repeatDelay: 3, delay: 0.05 }}
+      transition={{
+        duration: 0.15,
+        repeat: Number.POSITIVE_INFINITY,
+        repeatDelay: 3,
+        delay: 0.05,
+      }}
     >
       404
     </motion.span>
@@ -71,15 +80,23 @@ export function NotFound() {
             backgroundSize: "60px 60px",
           }}
           animate={{ backgroundPosition: ["0px 0px", "60px 60px"] }}
-          transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+          transition={{
+            duration: 20,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: "linear",
+          }}
         />
         {/* Radial vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_100%)]" />
         {/* Glow orb */}
         <motion.div
-          className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl"
+          className="absolute top-1/2 left-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl"
           animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 6, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+          transition={{
+            duration: 6,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: "easeInOut",
+          }}
         />
       </div>
 
@@ -109,9 +126,9 @@ export function NotFound() {
           <h1 className="font-bold text-2xl text-foreground sm:text-3xl">
             Page Not Found
           </h1>
-          <p className="max-w-md text-muted-foreground text-base sm:text-lg">
-            The page you're looking for doesn't exist or has been moved. Let's get you back
-            on track.
+          <p className="max-w-md text-base text-muted-foreground sm:text-lg">
+            The page you're looking for doesn't exist or has been moved. Let's
+            get you back on track.
           </p>
         </motion.div>
 
@@ -122,10 +139,18 @@ export function NotFound() {
           transition={{ duration: 0.4, delay: 0.35 }}
         >
           <Button asChild size="lg">
-            <Link to="/" id="not-found-home-btn">← Back to Home</Link>
+            <Link to="/" id="not-found-home-btn">
+              ← Back to Home
+            </Link>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="javascript:history.back()" id="not-found-back-btn">Go Back</a>
+            <button
+              type="button"
+              id="not-found-back-btn"
+              onClick={() => window.history.back()}
+            >
+              Go Back
+            </button>
           </Button>
         </motion.div>
       </motion.div>

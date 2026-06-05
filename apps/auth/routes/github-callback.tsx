@@ -39,7 +39,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const cookies = Object.fromEntries(
     cookieHeader?.split("; ").map((c) => c.split("=")) ?? [],
   )
-  const storedState = cookies["github_oauth_state"]
+  const storedState = cookies.github_oauth_state
 
   if (!code || !state || state !== storedState) {
     return redirect("/login?error=Invalid+OAuth+State")

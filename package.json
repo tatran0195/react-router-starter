@@ -15,6 +15,7 @@
     "check": "biome check",
     "check:fix": "biome check --write",
     "check:types": "react-router typegen && tsc",
+    "check:md": "markdownlint-cli2 \"**/*.md\" --config .markdownlint.json",
     "db:clean": "bun ./packages/db/scripts/clean.ts",
     "db:doctor": "bun --bun drizzle-kit up && bun --bun drizzle-kit check",
     "db:drop": "bun --bun drizzle-kit drop",
@@ -45,8 +46,7 @@
     "test:e2e:ui": "playwright test --ui --project=e2e",
     "test:smoke": "playwright test --project=smoke",
     "test:watch": "bun run db:export && bun --bun vitest watch",
-    "dev:email": "email dev -d ./apps/email/templates -p 3001",
-    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#build\" \"#dist\" \"#coverage\" \"#.git\" --config .markdownlint.json"
+    "dev:email": "email dev -d ./apps/email/templates -p 3001"
   },
   "dependencies": {
     "@react-router/node": "7.16.0",

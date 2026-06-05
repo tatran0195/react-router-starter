@@ -88,3 +88,7 @@ export function ErrorBoundary() {
 
   return <ErrorPage error={error} />
 }
+
+export function meta() {
+  return [{ title: "Error — Something went wrong" }]
+}
