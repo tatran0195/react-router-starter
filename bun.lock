@@ -62,7 +62,6 @@
   "trustedDependencies": [
     "@tailwindcss/oxide",
     "esbuild",
-    "better-sqlite3",
     "sharp",
   ],
   "packages": {

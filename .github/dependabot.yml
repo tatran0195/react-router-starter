@@ -22,14 +22,6 @@ updates:
       patch:
         update-types:
           - "patch"
-        exclude-patterns:
-          - "@cloudflare/*"
-          - "wrangler"
-
-      cloudflare:
-        patterns:
-          - "@cloudflare/*"
-          - "wrangler"
 
       react:
         patterns:

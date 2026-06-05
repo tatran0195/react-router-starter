@@ -7,7 +7,7 @@ interface FaqProps {
 
 export const Faq = ({ items }: FaqProps) => {
   return (
-    <div className="mx-auto max-w-screen-md">
+    <div className="mx-auto max-w-3xl">
       <ul>
         {items.map(({ question, answer }) => (
           <li

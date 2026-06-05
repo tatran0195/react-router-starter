@@ -10,8 +10,6 @@ import {
   Zap,
 } from "lucide-react"
 import { Link } from "react-router"
-import { CheckoutButton } from "@/payments/components/checkout-button"
-import { Pricing } from "@/payments/components/pricing"
 import { Button } from "@/ui/button"
 import { Card, CardContent } from "@/ui/card"
 import { P } from "@/ui/typography"
@@ -181,74 +179,6 @@ export default function Index() {
             </div>
           </CardContent>
         </Card>
-      </Section>
-
-      <Section
-        id="pricing"
-        title="Simple, Transparent Pricing"
-        description="Choose the plan that works best for you. No hidden fees."
-        background="dark"
-      >
-        <Pricing>
-          <Pricing.Plan
-            name="Free"
-            price="$0"
-            period="/month"
-            description="Perfect for getting started"
-            features={[
-              "Core feature included",
-              "Basic support",
-              "Limited usage",
-              "Community access",
-            ]}
-            cta={
-              <Button className="w-full" variant="outline" size="lg" asChild>
-                <Link to="/login">Start Free</Link>
-              </Button>
-            }
-          />
-
-          <Pricing.Plan
-            name="Pro"
-            price="$29"
-            period="/month"
-            description="For professionals and growing teams"
-            features={[
-              "Everything in Free",
-              "Advanced features",
-              "Priority support",
-              "Higher limits",
-              "Team collaboration",
-              "Analytics dashboard",
-            ]}
-            highlight="Most Popular"
-            cta={
-              <CheckoutButton productId="premium" size="lg" className="w-full">
-                Get Pro
-              </CheckoutButton>
-            }
-          />
-
-          <Pricing.Plan
-            name="Enterprise"
-            price="Custom"
-            period="pricing"
-            description="For large organizations"
-            features={[
-              "Everything in Pro",
-              "Dedicated support",
-              "Custom integrations",
-              "SLA guarantees",
-              "Advanced security",
-              "Onboarding assistance",
-            ]}
-            cta={
-              <Button className="w-full" variant="outline" size="lg" asChild>
-                <Link to="/contact">Contact Sales</Link>
-              </Button>
-            }
-          />
-        </Pricing>
       </Section>
 
       <Section id="faq" title="Frequently Asked Questions">
