@@ -7,5 +7,6 @@
   "tailwindCSS.classFunctions": ["cva", "cn", "clsx"],
   "files.associations": {
     "*.css": "tailwindcss"
-  }
+  },
+  "css.lint.propertyIgnoredDueToDisplay": "ignore"
 }
